@@ -1,0 +1,40 @@
+{
+  "file": "data/raw\\carhub_2026-12-12.json",
+  "brands_in_list": 613,
+  "unique_brand_slugs": 607,
+  "duplicate_brand_slugs": {
+    "trumpchi": 2,
+    "aion": 2,
+    "im-motors": 2,
+    "ciimo": 2,
+    "enovate": 2,
+    "ktm": 2
+  },
+  "brands_without_name": 0,
+  "models_unique_brands_total": 7298,
+  "models_without_name": 0,
+  "digit_only_models": 532,
+  "duplicate_model_slugs_within_brand": 0,
+  "top20_models_count": {
+    "toyota": 234,
+    "hyundai": 122,
+    "kia": 103,
+    "vaz": 40,
+    "volkswagen": 146,
+    "bmw": 90,
+    "mercedes": 145,
+    "audi": 94,
+    "skoda": 40,
+    "nissan": 157,
+    "mazda": 99,
+    "ford": 135,
+    "renault": 92,
+    "mitsubishi": 99,
+    "subaru": 54,
+    "volvo": 52,
+    "honda": 123,
+    "suzuki": 75,
+    "lexus": 22,
+    "porsche": 25
+  }
+}
