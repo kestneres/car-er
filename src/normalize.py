@@ -68,4 +68,13 @@ def model_key(model_norm, n_tokens=3):
 
 
 def model_compact(model_norm):
-    return model_norm.replace(" ", "")
+    s = re.sub(r"(?<=\d) (?=\d)", "_", model_norm)
+    return s.replace(" ", "")
+
+if __name__ == "__main__":
+
+    assert model_compact("GR 86") == model_compact("GR86") == "GR86"
+    assert model_compact("9 5") != model_compact("95")
+    assert model_compact("3 15") != model_compact("315")
+    assert model_compact("X TERRA") == model_compact("XTERRA")
+    print("Все тесты normalize.py пройдены успешно")
