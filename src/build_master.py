@@ -25,6 +25,12 @@ def read_manual():
     for r in rows:
         a, b = sorted([r["model_a"], r["model_b"]])
         uniq[(r["make_norm"], a, b)] = int(r["label"].strip())
+    extra = ROOT / "data" / "gold" / "manual_extra.csv"
+    if extra.exists():
+        with open(extra, encoding="utf-8-sig", newline="") as f:
+            for r in csv.DictReader(f):
+                a, b = sorted([r["model_a"], r["model_b"]])
+                uniq[(r["make_norm"], a, b)] = int(r["label"])
     return uniq
 
 
@@ -124,7 +130,9 @@ def main():
             mk = members[0][2]
             years1 = [m[5] for m in members if m[5] is not None]
             years2 = [m[6] for m in members if m[6] is not None]
-            is_placeholder = bool(re.fullmatch(r"SERIES [0-9]+", best))
+            is_placeholder = bool(re.fullmatch(
+                r"SERIES [0-9]+|N A|NA|OTHERS?|UNKNOWN|TBD|NONE|NO NAME", best
+            ))
             model_rows.append((
                 make_id[mk],
                 best,
