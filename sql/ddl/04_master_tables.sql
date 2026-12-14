@@ -31,3 +31,21 @@ CREATE TABLE IF NOT EXISTS master.manual_pair (
 
 CREATE INDEX IF NOT EXISTS ix_master_model_make
     ON master.model (master_make_id, model_compact);
+
+ALTER TABLE master.model
+    ADD COLUMN IF NOT EXISTS is_placeholder BOOLEAN NOT NULL DEFAULT FALSE;
+
+CREATE TABLE IF NOT EXISTS master.make_alias (
+    alias_norm     TEXT PRIMARY KEY,
+    canonical_norm TEXT NOT NULL,
+    relation       TEXT NOT NULL CHECK (relation IN ('alias', 'sub_brand')),
+    note           TEXT
+);
+
+INSERT INTO master.make_alias (alias_norm, canonical_norm, relation) VALUES
+ ('GAC TRUMPCHI','TRUMPCHI','alias'), ('GAC AION','AION','alias'),
+ ('ZX AUTO','ZX','alias'), ('HAWTAI NEW ENERGY','HAWTAI','alias'),
+ ('YEMA NEW ENERGY','YEMA','alias'), ('XIN KAI','XINKAI','alias'),
+ ('HUAZI AUTO','HUAZI','alias'), ('PUNK AUTO','PUNK','alias'),
+ ('SONGSAN MOTORS','SONGSAN','alias'), ('JIANGNAN AUTO','JIANGNAN','alias')
+ON CONFLICT (alias_norm) DO NOTHING;
